@@ -1,0 +1,87 @@
+{
+  "name": "Research to report / Run 0143",
+  "agents": [
+    {
+      "id": "A1",
+      "name": "Orchestrator",
+      "role": "coordinate",
+      "status": "success",
+      "output": "Plan dispatched"
+    },
+    {
+      "id": "A2",
+      "name": "Research",
+      "role": "research",
+      "status": "success",
+      "output": "Source list"
+    },
+    {
+      "id": "A3",
+      "name": "Analysis",
+      "role": "analysis",
+      "status": "success",
+      "requiredOutput": true,
+      "output": ""
+    },
+    {
+      "id": "A4",
+      "name": "Review",
+      "role": "review",
+      "status": "running",
+      "output": "Revision requested"
+    },
+    {
+      "id": "A5",
+      "name": "Report",
+      "role": "report",
+      "status": "pending",
+      "output": ""
+    }
+  ],
+  "handoffs": [
+    {
+      "from": "A1",
+      "to": "A2",
+      "status": "success",
+      "start": 0,
+      "duration": 8.6
+    },
+    {
+      "from": "A2",
+      "to": "A4",
+      "status": "success",
+      "start": 8.6,
+      "duration": 18.7
+    },
+    {
+      "from": "A1",
+      "to": "A3",
+      "status": "success",
+      "start": 0,
+      "duration": 10
+    },
+    {
+      "from": "A3",
+      "to": "A4",
+      "status": "success",
+      "start": 10,
+      "duration": 24.1
+    },
+    {
+      "from": "A4",
+      "to": "A5",
+      "status": "pending",
+      "start": 34.1,
+      "duration": 0
+    },
+    {
+      "from": "A4",
+      "to": "A3",
+      "status": "failed",
+      "start": 34.1,
+      "duration": 42,
+      "expected": 30,
+      "error": "Analysis output schema mismatch"
+    }
+  ]
+}
